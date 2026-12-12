@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090c" />
+  <meta name="description" content="2026 聲徜實驗《指尖時域——不可複製的當下》數位演出節目單｜C-LAB 臺灣聲響實驗室" />
+  <title>指尖時域——不可複製的當下｜2026 聲徜實驗</title>
+
+  <!--
+  ========================================================================
+  【部署前替換清單】請依序確認以下檔案與內容：
+  1. 主視覺海報：將圖片命名為 poster.jpg，放於與 index.html 同層資料夾。
+  2. 團隊大頭照：請將以下檔案放於與 index.html 同層資料夾（已對應您上傳的檔名）：
+     - 蕭永陞：Hsiao-YuChungChen-08-cl.jpg
+     - 黃立騰：立騰照片.jpg
+     - 吳承儒：PB1.webp
+     - 謝賢德：avatar-4.jpg（尚未放入時將自動顯示低眩光漸層與「謝」字防呆）
+  3. 演後回饋表單網址：已填入 https://forms.gle/yMax2LfZMtsKkcPv7
+  ========================================================================
+  -->
+
+  <!-- 引入 Google Fonts Noto Sans TC（display=swap 確保暗場行動網路下文字秒開） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. 設計系統變數（全暗聲場低眩光配色）
+       ========================================================================== */
+    :root {
+      --bg-outer: #050507;
+      --bg-base: #09090c;
+      --bg-surface: rgba(255, 255, 255, 0.032);
+      --bg-surface-strong: rgba(255, 255, 255, 0.055);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+
+      /* 柔和不刺眼的文字層級（避免純白在全暗聲場過亮干擾演出） */
+      --text-primary: #e6e6ee;
+      --text-secondary: #a1a1b2;
+      --text-muted: #6e6e7f;
+
+      /* 電聲與光影粒子點綴色 */
+      --accent-magenta: #d946ef;
+      --accent-pink: #ec4899;
+      --accent-cyan: #38bdf8;
+      --gradient-brand: linear-gradient(135deg, #d946ef 0%, #ec4899 48%, #38bdf8 100%);
+      --gradient-line: linear-gradient(90deg, rgba(217, 70, 239, 0.42), rgba(56, 189, 248, 0.18), transparent);
+
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    /* ==========================================================================
+       2. 基礎重設與行動優先容器
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* 電腦版自動置中，最大寬度 480px，呈現精緻數位手冊質感 */
+    .program-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 極微弱的空間光暈（極低不透明度，不影響暗場觀演） */
+    .ambient-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.1;
+    }
+
+    .ambient-glow--top {
+      top: -90px;
+      right: -70px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--accent-magenta), transparent 70%);
+    }
+
+    .ambient-glow--mid {
+      top: 46%;
+      left: -110px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+    }
+
+    .content-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       3. 頂部主視覺與活動資訊
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+    }
+
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 24% 34%, rgba(217, 70, 239, 0.22) 0%, transparent 56%),
+        radial-gradient(circle at 78% 62%, rgba(56, 189, 248, 0.2) 0%, transparent 56%),
+        linear-gradient(180deg, #12121b 0%, #09090c 100%);
+      overflow: hidden;
+    }
+
+    /* 尚未放入 poster.jpg 時的粒子點陣防呆視覺 */
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.6;
+    }
+
+    .poster-fallback-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(9, 9, 12, 0.72);
+    }
+
+    .poster-img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .poster-img.is-hidden {
+      display: none;
+    }
+
+    /* 提示：若您的海報為直式或自然比例，可刪除上方 .poster-frame 的 aspect-ratio，並將 .poster-img height 改為 auto */
+
+    /* 海報四邊與底部漸層，平滑融入 #09090c 深黑背景 */
+    .poster-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 12, 0.22) 0%, rgba(9, 9, 12, 0) 30%, rgba(9, 9, 12, 0.74) 78%, var(--bg-base) 100%),
+        linear-gradient(90deg, rgba(9, 9, 12, 0.35) 0%, transparent 14%, transparent 86%, rgba(9, 9, 12, 0.35) 100%);
+    }
+
+    .hero-header {
+      position: relative;
+      z-index: 3;
+      margin-top: -20px;
+      padding: 0 20px;
+    }
+
+    .hero-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: #d4c4e4;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      box-shadow: 0 0 10px rgba(217, 70, 239, 0.75);
+    }
+
+    .hero-title {
+      font-size: 1.58rem;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-title-sub {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      letter-spacing: 0.08em;
+    }
+
+    /* 活動資訊欄 */
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .meta-icon {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      color: var(--accent-cyan);
+      opacity: 0.82;
+    }
+
+    .meta-label {
+      color: var(--text-primary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. 第一屏置頂行動按鈕（微發光漸層邊框主按鈕）
+       ========================================================================== */
+    .cta-section {
+      margin-top: 22px;
+      margin-bottom: 36px;
+    }
+
+    .primary-cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: #f0f0f6;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      background:
+        linear-gradient(180deg, #14141f 0%, #0f0f17 100%) padding-box,
+        var(--gradient-brand) border-box;
+      border: 1.5px solid transparent;
+      box-shadow:
+        0 0 22px -5px rgba(217, 70, 239, 0.36),
+        0 0 22px -6px rgba(56, 189, 248, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.25s ease;
+    }
+
+    .primary-cta:hover {
+      box-shadow:
+        0 0 28px -3px rgba(217, 70, 239, 0.48),
+        0 0 28px -4px rgba(56, 189, 248, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .primary-cta:active {
+      transform: scale(0.985);
+    }
+
+    .cta-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .primary-cta-arrow {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-cyan);
+      transition: transform 0.2s ease;
+    }
+
+    .primary-cta:hover .primary-cta-arrow {
+      transform: translateX(3px);
+    }
+
+    .dark-room-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 11px;
+      font-size: 0.775rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       5. 通用區塊標題與玻璃擬態卡片
+       ========================================================================== */
+    .section {
+      margin-bottom: 38px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--gradient-line);
+    }
+
+    .glass-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ==========================================================================
+       6. 演出流程（簡潔時間軸）
+       ========================================================================== */
+    .timeline {
+      list-style: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      bottom: 14px;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(217, 70, 239, 0.45), rgba(56, 189, 248, 0.45));
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-left: 2px;
+    }
+
+    .timeline-num {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #d8c8f0;
+      background: #12121b;
+      border: 1px solid rgba(217, 70, 239, 0.42);
+      box-shadow: 0 0 10px rgba(217, 70, 239, 0.16);
+    }
+
+    .timeline-item:nth-child(even) .timeline-num {
+      color: #bde6fb;
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.16);
+    }
+
+    .timeline-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+    }
+
+    .timeline-divider {
+      color: var(--text-muted);
+      margin: 0 6px;
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       7. 樂曲解說與可折疊系統架構
+       ========================================================================== */
+    .notes-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.935rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      text-align: justify;
+    }
+
+    .tech-details {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .tech-details[open] {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .tech-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #c8d8ea;
+      user-select: none;
+    }
+
+    .tech-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-caret {
+      display: inline-block;
+      color: var(--accent-cyan);
+      transition: transform 0.22s ease;
+      font-size: 0.9rem;
+    }
+
+    .tech-details[open] .tech-caret {
+      transform: rotate(90deg);
+    }
+
+    .tech-badge {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .tech-list {
+      list-style: none;
+      padding: 2px 16px 15px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .tech-list li {
+      position: relative;
+      padding-left: 16px;
+      padding-top: 8px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .tech-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+    }
+
+    .tech-list strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       8. 演出與創作團隊（直排卡片式）
+       ========================================================================== */
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .member-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .member-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* 圓形大頭照容器（內建低眩光漸層背景防呆） */
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(217, 70, 239, 0.55), rgba(56, 189, 248, 0.55));
+    }
+
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(217, 70, 239, 0.34), transparent 65%),
+        radial-gradient(circle at 75% 80%, rgba(56, 189, 248, 0.28), transparent 65%),
+        #14141e;
+    }
+
+    .avatar-initial {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: rgba(230, 230, 238, 0.72);
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    .avatar-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-img.is-hidden {
+      display: none;
+    }
+
+    /* 依各張照片人物構圖微調圓形頭像裁切焦點，確保人臉居中 */
+    .avatar-img--hsiao {
+      object-position: 64% 24%;
+    }
+
+    .avatar-img--huang {
+      object-position: 50% 18%;
+    }
+
+    .avatar-img--wu {
+      object-position: 34% 26%;
+    }
+
+    .member-info {
+      min-width: 0;
+    }
+
+    .member-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .member-name-en {
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .member-role {
+      font-size: 0.8rem;
+      color: #a9b8cc;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .member-creds {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 10px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #b8c2d4;
+    }
+
+    .member-bio {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.865rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      text-align: justify;
+    }
+
+    .bio-more {
+      margin-top: 2px;
+    }
+
+    .bio-more-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bio-more-toggle {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      opacity: 0.88;
+      letter-spacing: 0.06em;
+      user-select: none;
+      padding: 4px 0;
+    }
+
+    .bio-more-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .bio-more-caret {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .bio-more[open] .bio-more-caret {
+      transform: rotate(90deg);
+    }
+
+    /* ==========================================================================
+       9. 演後回饋按鈕區
+       ========================================================================== */
+    .feedback-card {
+      text-align: center;
+      padding: 22px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .feedback-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .secondary-cta:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .secondary-cta:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       10. 頁尾製作名單
+       ========================================================================== */
+    .site-footer {
+      margin-top: 42px;
+      padding: 22px 20px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: center;
+    }
+
+    .credits-text {
+      font-size: 0.74rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .credits-sep {
+      margin: 0 6px;
+      opacity: 0.45;
+    }
+
+    .copyright-note {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      color: rgba(110, 110, 127, 0.65);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 極微弱環境光暈（固定於底層） -->
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+
+  <main class="program-shell">
+    <!-- ========================================================================
+         1. 頂部主視覺與活動資訊
+         ======================================================================== -->
+    <header class="hero">
+      <div class="poster-frame">
+        <!-- 防呆背景：若 poster.jpg 尚未放置或載入失敗時顯示 -->
+        <div class="poster-fallback" aria-hidden="true">
+          <span class="poster-fallback-tag">主視覺海報預留區（poster.jpg）</span>
+        </div>
+
+        <!-- 【替換圖片 1】請將主視覺海報命名為 poster.jpg 並置於與 index.html 同資料夾 -->
+        <img
+          src="poster.jpg"
+          alt="2026 聲徜實驗《指尖時域——不可複製的當下》主視覺海報"
+          class="poster-img"
+          decoding="async"
+          fetchpriority="high"
+          onerror="this.classList.add('is-hidden')"
+        />
+      </div>
+
+      <div class="hero-header">
+        <p class="hero-subtitle">2026 聲徜實驗</p>
+        <h1 class="hero-title">
+          指尖時域
+          <span class="hero-title-sub">——不可複製的當下</span>
+        </h1>
+
+        <div class="event-meta" aria-label="演出時間與地點資訊">
+          <div class="meta-row">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+            <div>
+              <span class="meta-label">時間：</span>2026/12/19（六）14:00 演出（13:30 開放入場）
+            </div>
+          </div>
+          <div class="meta-row">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <span class="meta-label">地點：</span>空總國家文化基地・立體聲場（C-LAB 臺灣聲響實驗室）
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <!-- ======================================================================
+           2. 第一屏置頂行動按鈕（互動體驗入口）
+           ====================================================================== -->
+      <section class="cta-section" aria-label="開場互動體驗入口">
+        <a
+          href="https://lmalite.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-cta"
+        >
+          <span class="cta-pulse-dot" aria-hidden="true"></span>
+          <span>進入開場互動體驗</span>
+          <svg class="primary-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <p class="dark-room-notice">
+          演出全程暗場，請將手機切至靜音並調暗螢幕亮度。
+        </p>
+      </section>
+
+      <!-- ======================================================================
+           3. 演出流程
+           ====================================================================== -->
+      <section class="section" aria-labelledby="heading-schedule">
+        <div class="section-header">
+          <h2 id="heading-schedule" class="section-title">演出流程</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="glass-card">
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-num">01</span>
+              <span class="timeline-text">開場身體感知互動體驗</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-num">02</span>
+              <span class="timeline-text">《指尖時域》第一次完整演出</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-num">03</span>
+              <span class="timeline-text">現場交流對談</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-num">04</span>
+              <span class="timeline-text">第二次演出（對照感知變化）</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           4. 樂曲解說與可折疊系統架構
+           ====================================================================== -->
+      <section class="section" aria-labelledby="heading-notes">
+        <div class="section-header">
+          <h2 id="heading-notes" class="section-title">樂曲解說</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="glass-card">
+          <div class="notes-body">
+            <p>
+              有些聲音，得等到排練時才會慢慢清楚。創作時想過、寫在譜上的東西，到了演奏者手裡，還有許多藏在身體裡的細節，需要一起試、一起聽。
+            </p>
+            <p>
+              《指尖時域——不可複製的當下》從琵琶的「姿態」出發。吟揉、掃弦、輪指這些傳統指法裡，包含了手指的力度、角度、方向，以及帶動聲音的身體勁力。透過 49.4 聲道沉浸式聲響、即時 AI 互動（Dicy2）與粒子影像的即時對話，讓演出者的身體動能成為創作的出發點，使互動不止於「揮動一下就觸發聲音」的開關關係。
+            </p>
+          </div>
+
+          <!-- 可折疊展開區塊：系統與技術架構 -->
+          <details class="tech-details" id="tech-architecture">
+            <summary class="tech-summary">
+              <span class="tech-summary-left">
+                <span class="tech-caret" aria-hidden="true">▸</span>
+                <span>查看系統與技術架構</span>
+              </span>
+              <span class="tech-badge" id="tech-state-label">展開</span>
+            </summary>
+            <ul class="tech-list">
+              <li><strong>49.4 聲道空間聲場</strong>（Spat5）</li>
+              <li><strong>即時機器學習互動</strong>（IRCAM Dicy2）</li>
+              <li><strong>動作分析與視覺生成</strong>（LMA / TouchDesigner）</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           5. 演出與創作團隊（卡片式直排）
+           ====================================================================== -->
+      <section class="section" aria-labelledby="heading-team">
+        <div class="section-header">
+          <h2 id="heading-team" class="section-title">演出與創作團隊</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="team-list">
+          <!-- 成員 1：蕭永陞 -->
+          <article class="member-card">
+            <div class="member-head">
+              <div class="avatar-wrap">
+                <div class="avatar-inner">
+                  <span class="avatar-initial" aria-hidden="true">蕭</span>
+                  <img
+                    src="Hsiao-YuChungChen-08-cl.jpg"
+                    alt="蕭永陞"
+                    class="avatar-img avatar-img--hsiao"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('is-hidden')"
+                  />
+                </div>
+              </div>
+              <div class="member-info">
+                <h3 class="member-name">蕭永陞 <span class="member-name-en">Hsiao Yung-Shen</span></h3>
+                <p class="member-role">作曲／電聲與空間聲場設計</p>
+              </div>
+            </div>
+            <ul class="member-creds">
+              <li>英國布里斯托大學 音樂作曲哲學博士（PhD）</li>
+              <li>國立屏東大學音樂系 助理教授</li>
+            </ul>
+            <div class="member-bio">
+              <p>
+                蕭永陞的音樂作品包括音樂會器樂、電聲音樂與影像音樂，橫跨多元類型與東西方素材運用，聲響的詩意與融匯始終為其創作的核心要素。作品曾在英國、美國、義大利與台灣主要城市的音樂節與電子音樂中心獲選與演出。
+              </p>
+              <details class="bio-more">
+                <summary class="bio-more-toggle">
+                  <span class="bio-more-caret" aria-hidden="true">▸</span>
+                  <span class="bio-more-label">展開完整經歷</span>
+                </summary>
+                <div class="bio-more-body">
+                  <p>
+                    近年與 Ensemble Variances（法國）、Quartuor Bozzini（加拿大）、National Taiwan Symphony Orchestra、Nana Formosa Percussion Duo 等合作。2025 年受琵琶雅集委託為台北市立國樂團（TCO）傳統藝術季創作多聲道即時電聲作品；2023 年作品獲選於曲盟台灣（ACL）50 週年紀念樂展暨 NTSO 霧峰音樂節演出；2017 年作品獲選代表中華民國台灣於義大利參加聯合國教科文組織第 64 屆國際作曲家廣播會議（64th International Rostrum of Composer）。
+                  </p>
+                  <p>
+                    2010 年以第一名成績獲教育部數位影音創作領域公費留學獎；2007–2008 年以訪問研究員身份前往美國史丹佛大學電子聲學研究中心（CCRMA）師從 Ge Wang 與 Chris Chafe。2017 年 VR 電影《哈瑪星列車》獲日本熱海國際映畫祭 FUJI Best VR Film 獎項。目前任教於屏東大學音樂系，建構音樂數位創製中心（NPTU Music Studio）與數位音創跨藝學程（CDMTA），2023 年榮獲屏東大學教學績優教師。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 成員 2：黃立騰 -->
+          <article class="member-card">
+            <div class="member-head">
+              <div class="avatar-wrap">
+                <div class="avatar-inner">
+                  <span class="avatar-initial" aria-hidden="true">黃</span>
+                  <img
+                    src="立騰照片.jpg"
+                    alt="黃立騰"
+                    class="avatar-img avatar-img--huang"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('is-hidden')"
+                  />
+                </div>
+              </div>
+              <div class="member-info">
+                <h3 class="member-name">黃立騰 <span class="member-name-en">Huang Li-Teng</span></h3>
+                <p class="member-role">琵琶</p>
+              </div>
+            </div>
+            <ul class="member-creds">
+              <li>平湖派第十代弟子・琵琶大家王範地關門弟子</li>
+              <li>臺灣大學音樂學研究所博士候選人</li>
+              <li>琵琶雅集 PIPA-ensemble 團員 / 音樂製作人</li>
+            </ul>
+            <div class="member-bio">
+              <p>
+                黃立騰為臺灣當代活躍的琵琶演奏者之一，兼具深厚的傳統根基與當代視野，身兼演奏者、教育工作者、研究者與製作人的多重身份。先後師事鍾佩玲與賴秀綢，畢業於臺灣藝術大學中國音樂學系碩士班；在學期間多次向劉德海、孫樹林、吳蠻、楊靖等名家請益。
+              </p>
+              <details class="bio-more">
+                <summary class="bio-more-toggle">
+                  <span class="bio-more-caret" aria-hidden="true">▸</span>
+                  <span class="bio-more-label">展開完整經歷</span>
+                </summary>
+                <div class="bio-more-body">
+                  <p>
+                    2013 年拜入已故琵琶大家王範地門下成為關門弟子；2025 年正式繼承楊少彞一脈，成為平湖琵琶第十代弟子。2017 至 2021 年專職任教於浙江音樂學院附屬音樂學校，是臺灣第一位以國樂演奏專業進入大陸音樂學院體系任教者。
+                  </p>
+                  <p>
+                    曾受邀於紐約卡內基音樂廳、維也納金色大廳、東京澀谷音樂廳、國家表藝中心各場館演出，並與臺北市立國樂團、朱宗慶打擊樂團等合作。多年來委約及首演逾百首新作品，於傳統與創新間開創當代琵琶的全新光譜。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 成員 3：吳承儒 -->
+          <article class="member-card">
+            <div class="member-head">
+              <div class="avatar-wrap">
+                <div class="avatar-inner">
+                  <span class="avatar-initial" aria-hidden="true">吳</span>
+                  <img
+                    src="PB1.webp"
+                    alt="吳承儒"
+                    class="avatar-img avatar-img--wu"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('is-hidden')"
+                  />
+                </div>
+              </div>
+              <div class="member-info">
+                <h3 class="member-name">吳承儒 <span class="member-name-en">Wu Cheng-Ru</span></h3>
+                <p class="member-role">TouchDesigner／視覺設計</p>
+              </div>
+            </div>
+            <ul class="member-creds">
+              <li>新媒體藝術家</li>
+              <li>國立臺北藝術大學新媒體藝術學系跨域組學士</li>
+            </ul>
+            <div class="member-bio">
+              <p>
+                來自臺灣嘉義，新媒體藝術家。創作多為跨領域藝術創作和音像演出，透過聲響實驗、即時影像生成和數位訊號整合為發展方向，創作核心聚焦人文關係，透過數位訊號傳遞中的失真，探討人類相互理解過程中的認知差異。
+              </p>
+              <details class="bio-more">
+                <summary class="bio-more-toggle">
+                  <span class="bio-more-caret" aria-hidden="true">▸</span>
+                  <span class="bio-more-label">展開完整經歷</span>
+                </summary>
+                <div class="bio-more-body">
+                  <p>
+                    曾任 C-LAB 臺灣當代文化實驗場科技媒體實驗平台研發企劃組工程師（2023–2024）。近年演出作品包括：《視感認知 Mind Fluid》（2025）、關渡光藝術節《幻響 Illusonic》（2025）、《認夢 Dream Percept》於 FUTURE VISION LAB DOME（2024）、《忘却回路 Oblivion Circuit》（東京，2024）等。設計作品涵蓋《80 之後》即時 AI 互動（2025）、《Kingdom 數位王國》技術統籌（香港，2025）等。2023 年榮獲新媒系第十屆系展表演組首獎。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 成員 4：謝賢德 -->
+          <article class="member-card">
+            <div class="member-head">
+              <div class="avatar-wrap">
+                <div class="avatar-inner">
+                  <span class="avatar-initial" aria-hidden="true">謝</span>
+                  <!-- 【替換圖片】若後續有謝賢德照片，命名為 avatar-4.jpg 放於同層資料夾即可 -->
+                  <img
+                    src="avatar-4.jpg"
+                    alt="謝賢德"
+                    class="avatar-img"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('is-hidden')"
+                  />
+                </div>
+              </div>
+              <div class="member-info">
+                <h3 class="member-name">謝賢德 <span class="member-name-en">Hsieh Hsien-Te</span></h3>
+                <p class="member-role">聲音技術統籌</p>
+              </div>
+            </div>
+            <ul class="member-creds">
+              <li>C-LAB 臺灣聲響實驗室 聲音技術統籌</li>
+            </ul>
+            <div class="member-bio">
+              <p>
+                任職於 C-LAB 臺灣聲響實驗室聲音技術統籌，專精於多聲道環繞聲響的創作與研究。聲音作品與專業領域橫跨當代音樂、空間電聲音樂創作（Spatial Electroacoustic Music）、劇場及跨媒介科技藝術。擁有國立陽明交通大學電子音樂與科技主修與國立臺北藝術大學管弦與擊樂研究所雙碩士學位。他對聲音與藝術的創新詮釋突破了傳統框架，積極參與跨領域科技藝術創作，並致力於透過創新的聲音實踐，持續拓展沉浸式聲響體驗的可能性。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           6. 演後回饋按鈕區
+           ====================================================================== -->
+      <section class="section" aria-labelledby="heading-feedback">
+        <div class="section-header">
+          <h2 id="heading-feedback" class="section-title">演出回饋</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="feedback-card">
+          <p class="feedback-desc">
+            感謝您今日的參與，歡迎留下您的聆聽感受與想法。
+          </p>
+          <a
+            href="https://forms.gle/yMax2LfZMtsKkcPv7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-cta"
+          >
+            <span>填寫演後回饋表單</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================
+         7. 頁尾製作名單
+         ======================================================================== -->
+    <footer class="site-footer">
+      <p class="credits-text">
+        補助單位：文化部<span class="credits-sep">｜</span>執行單位：C-LAB 臺灣聲響實驗室<span class="credits-sep">｜</span>影像製作：牧童製作所
+      </p>
+      <p class="copyright-note">2026 聲徜實驗・指尖時域</p>
+    </footer>
+  </main>
+
+  <!-- 極簡 JS：僅同步折疊區塊的「展開／收合」狀態文字，零外部依賴，確保百人同時開啟秒載 -->
+  <script>
+    (function () {
+      var detailsEl = document.getElementById('tech-architecture');
+      var stateLabel = document.getElementById('tech-state-label');
+      if (detailsEl && stateLabel) {
+        detailsEl.addEventListener('toggle', function () {
+          stateLabel.textContent = detailsEl.open ? '收合' : '展開';
+        });
+      }
+
+      var bioDetails = document.querySelectorAll('.bio-more');
+      bioDetails.forEach(function (el) {
+        var label = el.querySelector('.bio-more-label');
+        if (!label) return;
+        el.addEventListener('toggle', function () {
+          label.textContent = el.open ? '收合經歷' : '展開完整經歷';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

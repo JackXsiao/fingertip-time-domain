@@ -4,58 +4,52 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090c" />
-  <meta name="description" content="2026 聲徜實驗《指尖時域——不可複製的當下》數位演出節目單｜C-LAB 臺灣聲響實驗室" />
-  <title>指尖時域——不可複製的當下｜2026 聲徜實驗</title>
+  <meta name="color-scheme" content="dark" />
+  <title>指尖時域——不可複製的當下｜2026 聲徜實驗 數位節目單</title>
+  <meta name="description" content="2026 聲徜實驗《指尖時域——不可複製的當下》數位演出節目單｜空總國家文化基地・立體聲場（C-LAB 臺灣聲響實驗室）" />
 
-  <!--
-  ========================================================================
-  【部署前替換清單】請依序確認以下檔案與內容：
-  1. 主視覺海報：將圖片命名為 poster.jpg，放於與 index.html 同層資料夾。
-  2. 團隊大頭照：請將以下檔案放於與 index.html 同層資料夾（已對應您上傳的檔名）：
-     - 蕭永陞：Hsiao-YuChungChen-08-cl.jpg
-     - 黃立騰：立騰照片.jpg
-     - 吳承儒：PB1.webp
-     - 謝賢德：avatar-4.jpg（尚未放入時將自動顯示低眩光漸層與「謝」字防呆）
-  3. 演後回饋表單網址：已填入 https://forms.gle/yMax2LfZMtsKkcPv7
-  ========================================================================
-  -->
+  <!-- =========================================================================
+       【檔案部署與圖片替換總覽】
+       請將以下圖片放置於與 index.html 同一層資料夾：
+       1. 主視覺海報：poster.jpg（尚未放置時會自動呈現深色微光漸層佔位）
+       2. 蕭永陞頭像：Hsiao-YuChungChen-08-cl.jpg
+       3. 黃立騰頭像：立騰照片.jpg
+       4. 吳承儒頭像：PB1.webp
+       5. 謝賢德頭像：avatar-4.jpg（尚未放置時會自動呈現漸層防呆頭像）
+       6. 演後回饋表單：已更新為 https://forms.gle/yMax2LfZMtsKkcPv7
+       ========================================================================= -->
 
-  <!-- 引入 Google Fonts Noto Sans TC（display=swap 確保暗場行動網路下文字秒開） -->
+  <!-- 引入 Google Fonts：Noto Sans TC（精選字重以確保現場 120 人同時載入極快） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       1. 設計系統變數（全暗聲場低眩光配色）
+       1. 基礎變數與暗場防眩光配色系統
        ========================================================================== */
     :root {
-      --bg-outer: #050507;
       --bg-base: #09090c;
-      --bg-surface: rgba(255, 255, 255, 0.032);
-      --bg-surface-strong: rgba(255, 255, 255, 0.055);
-      --border-subtle: rgba(255, 255, 255, 0.085);
+      --bg-surface: rgba(20, 20, 28, 0.72);
+      --bg-surface-strong: rgba(26, 26, 36, 0.86);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(217, 70, 239, 0.28);
 
-      /* 柔和不刺眼的文字層級（避免純白在全暗聲場過亮干擾演出） */
-      --text-primary: #e6e6ee;
-      --text-secondary: #a1a1b2;
-      --text-muted: #6e6e7f;
+      /* 柔和低刺眼文字對比，避免全暗聲場中螢幕過亮 */
+      --text-primary: #e4e4ec;
+      --text-secondary: #a1a1b5;
+      --text-muted: #6e6e82;
 
-      /* 電聲與光影粒子點綴色 */
+      /* 電子聲響與粒子光影點綴色 */
       --accent-magenta: #d946ef;
       --accent-pink: #ec4899;
       --accent-cyan: #38bdf8;
-      --gradient-brand: linear-gradient(135deg, #d946ef 0%, #ec4899 48%, #38bdf8 100%);
-      --gradient-line: linear-gradient(90deg, rgba(217, 70, 239, 0.42), rgba(56, 189, 248, 0.18), transparent);
 
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
     }
 
-    /* ==========================================================================
-       2. 基礎重設與行動優先容器
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -64,229 +58,203 @@
     }
 
     html {
-      background-color: var(--bg-outer);
+      background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 16px;
       line-height: 1.75;
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-outer);
+      background-color: var(--bg-base);
+      /* 極微弱環境光暈，維持深黑不刺眼 */
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 70, 239, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 28%, rgba(56, 189, 248, 0.07) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
     }
 
-    /* 電腦版自動置中，最大寬度 480px，呈現精緻數位手冊質感 */
+    /* 手機優先、電腦端自動置中為 480px 行動版數位手冊 */
     .program-shell {
-      position: relative;
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background-color: var(--bg-base);
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
-      overflow: hidden;
-      padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* 極微弱的空間光暈（極低不透明度，不影響暗場觀演） */
-    .ambient-glow {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.1;
-    }
-
-    .ambient-glow--top {
-      top: -90px;
-      right: -70px;
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, var(--accent-magenta), transparent 70%);
-    }
-
-    .ambient-glow--mid {
-      top: 46%;
-      left: -110px;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
-    }
-
-    .content-wrap {
+      background: linear-gradient(180deg, rgba(12, 12, 17, 0.85) 0%, rgba(9, 9, 12, 0.96) 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
       position: relative;
-      z-index: 1;
-      padding: 0 20px;
+      overflow-x: hidden;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
 
     /* ==========================================================================
-       3. 頂部主視覺與活動資訊
+       2. 頂部主視覺與活動資訊
        ========================================================================== */
     .hero {
       position: relative;
-      width: 100%;
     }
 
-    .poster-frame {
+    .poster-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       background:
-        radial-gradient(circle at 24% 34%, rgba(217, 70, 239, 0.22) 0%, transparent 56%),
-        radial-gradient(circle at 78% 62%, rgba(56, 189, 248, 0.2) 0%, transparent 56%),
-        linear-gradient(180deg, #12121b 0%, #09090c 100%);
+        radial-gradient(circle at 28% 36%, rgba(217, 70, 239, 0.24), transparent 56%),
+        radial-gradient(circle at 76% 62%, rgba(56, 189, 248, 0.22), transparent 54%),
+        linear-gradient(155deg, #13111c 0%, #0b0d14 55%, #09090c 100%);
       overflow: hidden;
     }
 
-    /* 尚未放入 poster.jpg 時的粒子點陣防呆視覺 */
-    .poster-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 20px 20px;
-      opacity: 0.6;
-    }
-
-    .poster-fallback-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      background: rgba(9, 9, 12, 0.72);
-    }
-
     .poster-img {
-      position: relative;
-      z-index: 1;
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+      opacity: 0.92;
+      transition: opacity 0.3s ease;
     }
 
-    .poster-img.is-hidden {
+    .poster-wrap.is-fallback .poster-img {
       display: none;
     }
 
-    /* 提示：若您的海報為直式或自然比例，可刪除上方 .poster-frame 的 aspect-ratio，並將 .poster-img height 改為 auto */
-
-    /* 海報四邊與底部漸層，平滑融入 #09090c 深黑背景 */
-    .poster-frame::after {
-      content: "";
+    /* 海報尚未放置時的極簡光影裝飾 */
+    .poster-fallback-mark {
+      display: none;
       position: absolute;
       inset: 0;
-      z-index: 2;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
       pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(9, 9, 12, 0.22) 0%, rgba(9, 9, 12, 0) 30%, rgba(9, 9, 12, 0.74) 78%, var(--bg-base) 100%),
-        linear-gradient(90deg, rgba(9, 9, 12, 0.35) 0%, transparent 14%, transparent 86%, rgba(9, 9, 12, 0.35) 100%);
     }
 
-    .hero-header {
+    .poster-wrap.is-fallback .poster-fallback-mark {
+      display: flex;
+    }
+
+    .poster-fallback-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 0 36px rgba(217, 70, 239, 0.22), inset 0 0 24px rgba(56, 189, 248, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      color: rgba(228, 228, 236, 0.55);
+      padding-left: 0.24em;
+    }
+
+    /* 底部暗色漸層，讓主視覺自然融入深黑背景 */
+    .poster-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 9, 12, 0.12) 0%,
+        rgba(9, 9, 12, 0.06) 45%,
+        rgba(9, 9, 12, 0.72) 82%,
+        var(--bg-base) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
       position: relative;
-      z-index: 3;
-      margin-top: -20px;
-      padding: 0 20px;
+      margin-top: -26px;
+      padding: 0 20px 8px;
+      z-index: 2;
     }
 
-    .hero-subtitle {
+    .event-subtitle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
-      color: #d4c4e4;
+      letter-spacing: 0.22em;
+      color: var(--accent-cyan);
       margin-bottom: 10px;
     }
 
-    .hero-subtitle::before {
+    .event-subtitle::before {
       content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gradient-brand);
-      box-shadow: 0 0 10px rgba(217, 70, 239, 0.75);
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-magenta), var(--accent-cyan));
     }
 
-    .hero-title {
-      font-size: 1.58rem;
+    .event-title {
+      font-size: 1.62rem;
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.35;
       letter-spacing: 0.04em;
       color: var(--text-primary);
       margin-bottom: 16px;
     }
 
-    .hero-title-sub {
+    .event-title-sub {
       display: block;
-      font-size: 1.04rem;
+      font-size: 1.12rem;
       font-weight: 400;
-      color: var(--text-secondary);
-      margin-top: 3px;
+      color: #c8c8da;
       letter-spacing: 0.08em;
+      margin-top: 2px;
     }
 
-    /* 活動資訊欄 */
-    .event-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
+    /* 資訊欄微透明卡片 */
+    .meta-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .meta-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       line-height: 1.55;
       color: var(--text-secondary);
     }
 
-    .meta-icon {
-      flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-      margin-top: 3px;
-      color: var(--accent-cyan);
-      opacity: 0.82;
-    }
-
     .meta-label {
-      color: var(--text-primary);
-      font-weight: 500;
-      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 1px;
     }
 
     /* ==========================================================================
-       4. 第一屏置頂行動按鈕（微發光漸層邊框主按鈕）
+       3. 第一屏置頂行動按鈕（開場互動體驗）
        ========================================================================== */
     .cta-section {
-      margin-top: 22px;
-      margin-bottom: 36px;
+      padding: 18px 20px 6px;
     }
 
-    .primary-cta {
+    .cta-btn-primary {
       position: relative;
       display: flex;
       align-items: center;
@@ -296,82 +264,73 @@
       padding: 16px 20px;
       border-radius: var(--radius-md);
       text-decoration: none;
-      color: #f0f0f6;
+      color: #f3f3fa;
       font-size: 1rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       background:
-        linear-gradient(180deg, #14141f 0%, #0f0f17 100%) padding-box,
-        var(--gradient-brand) border-box;
+        linear-gradient(#12111b, #12111b) padding-box,
+        linear-gradient(115deg, rgba(217, 70, 239, 0.85), rgba(56, 189, 248, 0.85), rgba(236, 72, 153, 0.8)) border-box;
       border: 1.5px solid transparent;
       box-shadow:
-        0 0 22px -5px rgba(217, 70, 239, 0.36),
-        0 0 22px -6px rgba(56, 189, 248, 0.28),
+        0 0 22px -6px rgba(217, 70, 239, 0.45),
+        0 0 28px -10px rgba(56, 189, 248, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.16s ease, box-shadow 0.25s ease;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .primary-cta:hover {
-      box-shadow:
-        0 0 28px -3px rgba(217, 70, 239, 0.48),
-        0 0 28px -4px rgba(56, 189, 248, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .primary-cta:active {
+    .cta-btn-primary:active {
       transform: scale(0.985);
     }
 
-    .cta-pulse-dot {
+    .cta-btn-primary:hover {
+      box-shadow:
+        0 0 28px -4px rgba(217, 70, 239, 0.58),
+        0 0 34px -8px rgba(56, 189, 248, 0.5);
+    }
+
+    .cta-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent-cyan);
-      box-shadow: 0 0 8px var(--accent-cyan);
-      animation: softPulse 2.4s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulseGlow 2.4s ease-in-out infinite;
     }
 
-    @keyframes softPulse {
+    .cta-arrow {
+      font-size: 0.95rem;
+      color: rgba(228, 228, 236, 0.78);
+    }
+
+    @keyframes pulseGlow {
       0%, 100% { opacity: 0.55; transform: scale(0.92); }
       50% { opacity: 1; transform: scale(1.15); }
     }
 
-    .primary-cta-arrow {
-      width: 18px;
-      height: 18px;
-      color: var(--accent-cyan);
-      transition: transform 0.2s ease;
-    }
-
-    .primary-cta:hover .primary-cta-arrow {
-      transform: translateX(3px);
-    }
-
-    .dark-room-notice {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 11px;
-      font-size: 0.775rem;
-      line-height: 1.5;
-      color: var(--text-muted);
+    .darkroom-notice {
+      margin-top: 10px;
       text-align: center;
-      letter-spacing: 0.03em;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     /* ==========================================================================
-       5. 通用區塊標題與玻璃擬態卡片
+       4. 通用區塊樣式
        ========================================================================== */
-    .section {
-      margin-bottom: 38px;
+    .content-main {
+      padding: 12px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
     }
 
     .section-header {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
     .section-title {
@@ -379,42 +338,59 @@
       font-weight: 500;
       letter-spacing: 0.14em;
       color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: var(--gradient-line);
+    .section-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent-magenta), var(--accent-cyan));
+    }
+
+    .section-en {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     .glass-card {
-      padding: 18px;
-      border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
     /* ==========================================================================
-       6. 演出流程（簡潔時間軸）
+       5. 演出流程時間軸
        ========================================================================== */
     .timeline {
       list-style: none;
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 14px;
-      top: 14px;
-      bottom: 14px;
+      left: 15px;
+      top: 10px;
+      bottom: 10px;
       width: 1px;
-      background: linear-gradient(180deg, rgba(217, 70, 239, 0.45), rgba(56, 189, 248, 0.45));
+      background: linear-gradient(
+        180deg,
+        rgba(56, 189, 248, 0.35),
+        rgba(217, 70, 239, 0.32),
+        rgba(255, 255, 255, 0.08)
+      );
     }
 
     .timeline-item {
@@ -428,78 +404,68 @@
     .timeline-num {
       position: relative;
       z-index: 1;
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      color: #d8c8f0;
-      background: #12121b;
-      border: 1px solid rgba(217, 70, 239, 0.42);
-      box-shadow: 0 0 10px rgba(217, 70, 239, 0.16);
+      color: var(--accent-cyan);
+      background: #101018;
+      border: 1px solid rgba(56, 189, 248, 0.32);
     }
 
-    .timeline-item:nth-child(even) .timeline-num {
-      color: #bde6fb;
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.16);
+    .timeline-item:nth-child(2) .timeline-num,
+    .timeline-item:nth-child(4) .timeline-num {
+      color: #e879f9;
+      border-color: rgba(217, 70, 239, 0.35);
     }
 
     .timeline-text {
       font-size: 0.94rem;
       color: var(--text-primary);
       letter-spacing: 0.03em;
-      line-height: 1.5;
-    }
-
-    .timeline-divider {
-      color: var(--text-muted);
-      margin: 0 6px;
-      font-size: 0.8rem;
     }
 
     /* ==========================================================================
-       7. 樂曲解說與可折疊系統架構
+       6. 樂曲解說與可折疊互動區塊
        ========================================================================== */
     .notes-body {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      font-size: 0.935rem;
-      line-height: 1.85;
-      color: var(--text-secondary);
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #c6c6d6;
       text-align: justify;
     }
 
     .tech-details {
-      margin-top: 18px;
+      margin-top: 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.022);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: border-color 0.2s ease;
     }
 
-    .tech-details[open] {
-      border-color: rgba(56, 189, 248, 0.3);
+    .tech-details + .tech-details {
+      margin-top: 10px;
     }
 
     .tech-summary {
       list-style: none;
       cursor: pointer;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
-      color: #c8d8ea;
+      color: #d4d4e4;
+      letter-spacing: 0.05em;
       user-select: none;
     }
 
@@ -516,8 +482,7 @@
     .tech-caret {
       display: inline-block;
       color: var(--accent-cyan);
-      transition: transform 0.22s ease;
-      font-size: 0.9rem;
+      transition: transform 0.2s ease;
     }
 
     .tech-details[open] .tech-caret {
@@ -525,26 +490,27 @@
     }
 
     .tech-badge {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .tech-list {
       list-style: none;
-      padding: 2px 16px 15px 16px;
+      padding: 2px 14px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 2px;
+      gap: 8px;
     }
 
     .tech-list li {
       position: relative;
-      padding-left: 16px;
-      padding-top: 8px;
-      font-size: 0.86rem;
+      padding-left: 14px;
+      font-size: 0.84rem;
       line-height: 1.6;
       color: var(--text-secondary);
     }
@@ -553,11 +519,11 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 16px;
+      top: 0.62em;
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--gradient-brand);
+      background: linear-gradient(135deg, var(--accent-magenta), var(--accent-cyan));
     }
 
     .tech-list strong {
@@ -566,7 +532,153 @@
     }
 
     /* ==========================================================================
-       8. 演出與創作團隊（直排卡片式）
+       7. 8 種聲響動能形態（極簡動態 SVG 雷達圖）
+       ========================================================================== */
+    .radar-panel {
+      padding: 12px 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .radar-hint {
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    /* 2x4 動能切換按鈕（上排輕量、下排重量） */
+    .effort-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .effort-btn {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 8px 2px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-family: inherit;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.12s ease;
+    }
+
+    .effort-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 左側專屬色條指示燈（呼應原版雷達按鈕細節） */
+    .effort-indicator {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--effort-color, #3b82f6);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .effort-btn-zh {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .effort-btn-en {
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.58;
+      line-height: 1.2;
+    }
+
+    .effort-btn.is-active {
+      color: var(--text-primary);
+      background: var(--effort-bg, rgba(59, 130, 246, 0.14));
+      border-color: var(--effort-color, #3b82f6);
+      box-shadow: 0 0 14px -5px var(--effort-color, rgba(59, 130, 246, 0.6));
+    }
+
+    .effort-btn.is-active .effort-indicator {
+      opacity: 1;
+    }
+
+    .effort-btn.is-active .effort-btn-zh {
+      color: var(--effort-color, #3b82f6);
+    }
+
+    .effort-btn.is-active .effort-btn-en {
+      opacity: 0.88;
+    }
+
+    .radar-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2px 0;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .radar-grid-ring {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 1;
+    }
+
+    .radar-axis-line {
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 1;
+    }
+
+    .radar-axis-label {
+      fill: #9898ac;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    .radar-axis-sub {
+      fill: #6e6e82;
+      font-size: 10px;
+    }
+
+    .radar-shape {
+      stroke-width: 2.4;
+      stroke-linejoin: round;
+      transition: stroke 0.28s ease, fill 0.28s ease;
+    }
+
+    .radar-dot {
+      transition: fill 0.28s ease;
+    }
+
+    /* ==========================================================================
+       8. 演出與創作團隊（卡片式直排）
        ========================================================================== */
     .team-list {
       display: flex;
@@ -575,10 +687,10 @@
     }
 
     .member-card {
-      padding: 18px;
-      border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -590,150 +702,146 @@
       margin-bottom: 12px;
     }
 
-    /* 圓形大頭照容器（內建低眩光漸層背景防呆） */
-    .avatar-wrap {
+    .avatar-ring {
       position: relative;
-      flex-shrink: 0;
-      width: 58px;
-      height: 58px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      padding: 1.5px;
-      background: linear-gradient(135deg, rgba(217, 70, 239, 0.55), rgba(56, 189, 248, 0.55));
+      flex-shrink: 0;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(217, 70, 239, 0.6), rgba(56, 189, 248, 0.6));
+      overflow: hidden;
     }
 
     .avatar-inner {
-      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
+      background: linear-gradient(145deg, #1b1729 0%, #101926 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(217, 70, 239, 0.34), transparent 65%),
-        radial-gradient(circle at 75% 80%, rgba(56, 189, 248, 0.28), transparent 65%),
-        #14141e;
-    }
-
-    .avatar-initial {
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: rgba(230, 230, 238, 0.72);
-      letter-spacing: 0.05em;
-      user-select: none;
+      position: relative;
     }
 
     .avatar-img {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .avatar-img.is-hidden {
+    /* 依實際照片構圖微調圓形頭像對焦 */
+    .avatar-focus-hsiao { object-position: 65% 20%; }
+    .avatar-focus-huang { object-position: 50% 18%; }
+    .avatar-focus-wu    { object-position: 36% 24%; }
+    .avatar-focus-hsieh { object-position: 50% 25%; }
+
+    .avatar-fallback {
+      display: none;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: rgba(228, 228, 236, 0.72);
+      letter-spacing: 0.04em;
+    }
+
+    .avatar-inner.is-fallback .avatar-img {
       display: none;
     }
 
-    /* 依各張照片人物構圖微調圓形頭像裁切焦點，確保人臉居中 */
-    .avatar-img--hsiao {
-      object-position: 64% 24%;
+    .avatar-inner.is-fallback .avatar-fallback {
+      display: flex;
     }
 
-    .avatar-img--huang {
-      object-position: 50% 18%;
-    }
-
-    .avatar-img--wu {
-      object-position: 34% 26%;
-    }
-
-    .member-info {
+    .member-meta {
       min-width: 0;
     }
 
-    .member-name {
+    .member-name-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 6px;
-      font-size: 1.04rem;
+      margin-bottom: 3px;
+    }
+
+    .member-name {
+      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--text-primary);
-      line-height: 1.35;
     }
 
     .member-name-en {
       font-size: 0.76rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
       color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     .member-role {
-      font-size: 0.8rem;
-      color: #a9b8cc;
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
       letter-spacing: 0.04em;
-      margin-top: 2px;
+      line-height: 1.45;
     }
 
     .member-creds {
       list-style: none;
-      margin: 0 0 12px;
-      padding: 10px 0 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       font-size: 0.78rem;
       line-height: 1.55;
-      color: #b8c2d4;
+      color: #b4b4c8;
     }
 
     .member-bio {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.865rem;
-      line-height: 1.78;
+      font-size: 0.86rem;
+      line-height: 1.72;
       color: var(--text-secondary);
       text-align: justify;
     }
 
     .bio-more {
-      margin-top: 2px;
+      margin-top: 8px;
     }
 
     .bio-more-body {
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 8px;
+      font-size: 0.86rem;
+      line-height: 1.72;
+      color: var(--text-secondary);
+      text-align: justify;
     }
 
-    .bio-more-toggle {
+    .bio-more-trigger {
       list-style: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: var(--accent-cyan);
-      opacity: 0.88;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: #c084fc;
       letter-spacing: 0.06em;
+      padding: 3px 0;
       user-select: none;
-      padding: 4px 0;
     }
 
-    .bio-more-toggle::-webkit-details-marker {
+    .bio-more-trigger::-webkit-details-marker {
       display: none;
     }
 
     .bio-more-caret {
-      display: inline-block;
+      font-size: 0.72rem;
       transition: transform 0.2s ease;
     }
 
@@ -746,21 +854,19 @@
        ========================================================================== */
     .feedback-card {
       text-align: center;
-      padding: 22px 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.018) 100%);
-      border: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.09), transparent 65%),
+        var(--bg-surface);
     }
 
     .feedback-desc {
       font-size: 0.88rem;
       color: var(--text-secondary);
       margin-bottom: 16px;
-      line-height: 1.65;
     }
 
-    .secondary-cta {
-      display: inline-flex;
+    .cta-btn-secondary {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
@@ -770,19 +876,19 @@
       text-decoration: none;
       font-size: 0.94rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(56, 189, 248, 0.34);
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
     }
 
-    .secondary-cta:hover {
+    .cta-btn-secondary:hover {
       background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.55);
+      border-color: rgba(56, 189, 248, 0.56);
     }
 
-    .secondary-cta:active {
+    .cta-btn-secondary:active {
       transform: scale(0.985);
     }
 
@@ -790,122 +896,90 @@
        10. 頁尾製作名單
        ========================================================================== */
     .site-footer {
-      margin-top: 42px;
-      padding: 22px 20px 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 30px;
+      padding: 18px 20px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       text-align: center;
-    }
-
-    .credits-text {
       font-size: 0.74rem;
-      line-height: 1.9;
+      line-height: 1.85;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
-    .credits-sep {
-      margin: 0 6px;
+    .footer-sep {
+      margin: 0 5px;
       opacity: 0.45;
-    }
-
-    .copyright-note {
-      margin-top: 10px;
-      font-size: 0.68rem;
-      color: rgba(110, 110, 127, 0.65);
-      letter-spacing: 0.1em;
     }
   </style>
 </head>
-
 <body>
-  <!-- 極微弱環境光暈（固定於底層） -->
-  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+  <div class="program-shell">
 
-  <main class="program-shell">
-    <!-- ========================================================================
+    <!-- ======================================================================
          1. 頂部主視覺與活動資訊
-         ======================================================================== -->
+         【替換圖片】：請將主視覺海報命名為 poster.jpg 並置於同資料夾
+         ====================================================================== -->
     <header class="hero">
-      <div class="poster-frame">
-        <!-- 防呆背景：若 poster.jpg 尚未放置或載入失敗時顯示 -->
-        <div class="poster-fallback" aria-hidden="true">
-          <span class="poster-fallback-tag">主視覺海報預留區（poster.jpg）</span>
-        </div>
-
-        <!-- 【替換圖片 1】請將主視覺海報命名為 poster.jpg 並置於與 index.html 同資料夾 -->
+      <div class="poster-wrap" id="poster-wrap">
         <img
           src="poster.jpg"
           alt="2026 聲徜實驗《指尖時域——不可複製的當下》主視覺海報"
           class="poster-img"
-          decoding="async"
-          fetchpriority="high"
-          onerror="this.classList.add('is-hidden')"
+          onerror="this.parentElement.classList.add('is-fallback')"
         />
+        <div class="poster-fallback-mark" aria-hidden="true">
+          <div class="poster-fallback-ring">2026</div>
+        </div>
+        <div class="poster-fade" aria-hidden="true"></div>
       </div>
 
-      <div class="hero-header">
-        <p class="hero-subtitle">2026 聲徜實驗</p>
-        <h1 class="hero-title">
+      <div class="hero-content">
+        <p class="event-subtitle">2026 聲徜實驗</p>
+        <h1 class="event-title">
           指尖時域
-          <span class="hero-title-sub">——不可複製的當下</span>
+          <span class="event-title-sub">——不可複製的當下</span>
         </h1>
 
-        <div class="event-meta" aria-label="演出時間與地點資訊">
+        <div class="meta-card">
           <div class="meta-row">
-            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 7 12 12 15.5 14"></polyline>
-            </svg>
-            <div>
-              <span class="meta-label">時間：</span>2026/12/19（六）14:00 演出（13:30 開放入場）
-            </div>
+            <span class="meta-label">時間</span>
+            <span>2026/12/19（六）14:00 演出（13:30 開放入場）</span>
           </div>
           <div class="meta-row">
-            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <div>
-              <span class="meta-label">地點：</span>空總國家文化基地・立體聲場（C-LAB 臺灣聲響實驗室）
-            </div>
+            <span class="meta-label">地點</span>
+            <span>空總國家文化基地・立體聲場（C-LAB 臺灣聲響實驗室）</span>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="content-wrap">
-      <!-- ======================================================================
-           2. 第一屏置頂行動按鈕（互動體驗入口）
-           ====================================================================== -->
-      <section class="cta-section" aria-label="開場互動體驗入口">
-        <a
-          href="https://lmalite.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="primary-cta"
-        >
-          <span class="cta-pulse-dot" aria-hidden="true"></span>
-          <span>進入開場互動體驗</span>
-          <svg class="primary-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-        <p class="dark-room-notice">
-          演出全程暗場，請將手機切至靜音並調暗螢幕亮度。
-        </p>
-      </section>
+    <!-- ======================================================================
+         2. 第一屏置頂行動按鈕（開場互動體驗）
+         ====================================================================== -->
+    <section class="cta-section" aria-label="開場互動體驗入口">
+      <a
+        href="https://lmalite.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn-primary"
+      >
+        <span class="cta-dot" aria-hidden="true"></span>
+        <span>進入開場互動體驗</span>
+        <span class="cta-arrow" aria-hidden="true">↗</span>
+      </a>
+      <p class="darkroom-notice">演出全程暗場，請將手機切至靜音並調暗螢幕亮度。</p>
+    </section>
 
-      <!-- ======================================================================
+    <main class="content-main">
+
+      <!-- ====================================================================
            3. 演出流程
-           ====================================================================== -->
-      <section class="section" aria-labelledby="heading-schedule">
+           ==================================================================== -->
+      <section aria-labelledby="heading-schedule">
         <div class="section-header">
-          <h2 id="heading-schedule" class="section-title">演出流程</h2>
-          <span class="section-line" aria-hidden="true"></span>
+          <h2 class="section-title" id="heading-schedule">演出流程</h2>
+          <span class="section-en">Program</span>
         </div>
-
         <div class="glass-card">
           <ol class="timeline">
             <li class="timeline-item">
@@ -928,15 +1002,14 @@
         </div>
       </section>
 
-      <!-- ======================================================================
-           4. 樂曲解說與可折疊系統架構
-           ====================================================================== -->
-      <section class="section" aria-labelledby="heading-notes">
+      <!-- ====================================================================
+           4. 樂曲解說 ＋ 8 種聲響動能極簡雷達圖 ＋ 技術架構折疊區
+           ==================================================================== -->
+      <section aria-labelledby="heading-notes">
         <div class="section-header">
-          <h2 id="heading-notes" class="section-title">樂曲解說</h2>
-          <span class="section-line" aria-hidden="true"></span>
+          <h2 class="section-title" id="heading-notes">樂曲解說</h2>
+          <span class="section-en">Program Notes</span>
         </div>
-
         <div class="glass-card">
           <div class="notes-body">
             <p>
@@ -946,6 +1019,113 @@
               《指尖時域——不可複製的當下》從琵琶的「姿態」出發。吟揉、掃弦、輪指這些傳統指法裡，包含了手指的力度、角度、方向，以及帶動聲音的身體勁力。透過 49.4 聲道沉浸式聲響、即時 AI 互動（Dicy2）與粒子影像的即時對話，讓演出者的身體動能成為創作的出發點，使互動不止於「揮動一下就觸發聲音」的開關關係。
             </p>
           </div>
+
+          <!-- 可折疊展開區塊：8 種聲響動能形態（極簡互動雷達圖） -->
+          <details class="tech-details" id="effort-radar-details">
+            <summary class="tech-summary">
+              <span class="tech-summary-left">
+                <span class="tech-caret" aria-hidden="true">▸</span>
+                <span>探索 8 種聲響動能形態</span>
+              </span>
+              <span class="tech-badge" id="radar-state-label">展開</span>
+            </summary>
+            <div class="radar-panel">
+              <p class="radar-hint">點擊切換，預覽八種身體動能在起音、方向、延音與重量上的輪廓</p>
+
+              <!-- 2x4 形態切換按鈕：上排為輕量動能，下排為重量動能 -->
+              <div class="effort-grid" id="effort-grid" role="tablist" aria-label="八種聲響動能形態">
+                <button type="button" class="effort-btn is-active" role="tab" aria-selected="true" data-effort="Float">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">漂浮</span>
+                  <span class="effort-btn-en">Float</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Glide">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">滑翔</span>
+                  <span class="effort-btn-en">Glide</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Dab">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">輕點</span>
+                  <span class="effort-btn-en">Dab</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Flick">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">彈擊</span>
+                  <span class="effort-btn-en">Flick</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Press">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">按壓</span>
+                  <span class="effort-btn-en">Press</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Wring">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">擰絞</span>
+                  <span class="effort-btn-en">Wring</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Punch">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">擣(重擊)</span>
+                  <span class="effort-btn-en">Punch</span>
+                </button>
+                <button type="button" class="effort-btn" role="tab" aria-selected="false" data-effort="Slash">
+                  <span class="effort-indicator" aria-hidden="true"></span>
+                  <span class="effort-btn-zh">猛衝</span>
+                  <span class="effort-btn-en">Slash</span>
+                </button>
+              </div>
+
+              <!-- 純 SVG 四軸動態雷達圖（零外部套件、極快載入） -->
+              <div class="radar-stage">
+                <svg class="radar-svg" viewBox="0 0 360 270" role="img" aria-label="聲響動能四軸雷達圖">
+                  <defs>
+                    <filter id="radarGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="3.2" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- 5 層菱形網格線（20% ~ 100%） -->
+                  <g aria-hidden="true">
+                    <polygon class="radar-grid-ring" points="180,53 262,135 180,217 98,135" />
+                    <polygon class="radar-grid-ring" points="180,69.4 245.6,135 180,200.6 114.4,135" />
+                    <polygon class="radar-grid-ring" points="180,85.8 229.2,135 180,184.2 130.8,135" />
+                    <polygon class="radar-grid-ring" points="180,102.2 212.8,135 180,167.8 147.2,135" />
+                    <polygon class="radar-grid-ring" points="180,118.6 196.4,135 180,151.4 163.6,135" />
+                    <line class="radar-axis-line" x1="180" y1="53" x2="180" y2="217" />
+                    <line class="radar-axis-line" x1="98" y1="135" x2="262" y2="135" />
+                  </g>
+
+                  <!-- 四軸名稱標籤 -->
+                  <text class="radar-axis-label" x="180" y="34" text-anchor="middle">
+                    Attack <tspan class="radar-axis-sub">(起音)</tspan>
+                  </text>
+                  <text class="radar-axis-label" x="180" y="244" text-anchor="middle">
+                    Release <tspan class="radar-axis-sub">(延音)</tspan>
+                  </text>
+                  <text class="radar-axis-label" x="86" y="132" text-anchor="end">
+                    <tspan x="86" dy="0">Weight</tspan>
+                    <tspan x="86" dy="15" class="radar-axis-sub">(重量)</tspan>
+                  </text>
+                  <text class="radar-axis-label" x="274" y="132" text-anchor="start">
+                    <tspan x="274" dy="0">Directness</tspan>
+                    <tspan x="274" dy="15" class="radar-axis-sub">(方向)</tspan>
+                  </text>
+
+                  <!-- 動態數值多邊形與四個頂點 -->
+                  <polygon id="radar-shape" class="radar-shape" filter="url(#radarGlow)" points="180,122.7 192.3,135 180,204.7 167.7,135" />
+                  <circle id="radar-dot-0" class="radar-dot" cx="180" cy="122.7" r="3.6" />
+                  <circle id="radar-dot-1" class="radar-dot" cx="192.3" cy="135" r="3.6" />
+                  <circle id="radar-dot-2" class="radar-dot" cx="180" cy="204.7" r="3.6" />
+                  <circle id="radar-dot-3" class="radar-dot" cx="167.7" cy="135" r="3.6" />
+                </svg>
+              </div>
+            </div>
+          </details>
 
           <!-- 可折疊展開區塊：系統與技術架構 -->
           <details class="tech-details" id="tech-architecture">
@@ -957,42 +1137,43 @@
               <span class="tech-badge" id="tech-state-label">展開</span>
             </summary>
             <ul class="tech-list">
-              <li><strong>49.4 聲道空間聲場</strong>（Spat5）</li>
-              <li><strong>即時機器學習互動</strong>（IRCAM Dicy2）</li>
-              <li><strong>動作分析與視覺生成</strong>（LMA / TouchDesigner）</li>
+              <li><strong>49.4 聲道空間聲場（Spat5）</strong>：建構多層次球面聲場與即時空間軌跡移動。</li>
+              <li><strong>即時機器學習互動（IRCAM Dicy2）</strong>：即時聆聽琵琶聲響並生成動態音樂回應。</li>
+              <li><strong>動作分析與視覺生成（LMA / TouchDesigner）</strong>：將演奏者的身體動能與質地轉譯為即時粒子影像。</li>
             </ul>
           </details>
         </div>
       </section>
 
-      <!-- ======================================================================
-           5. 演出與創作團隊（卡片式直排）
-           ====================================================================== -->
-      <section class="section" aria-labelledby="heading-team">
+      <!-- ====================================================================
+           5. 演出與創作團隊（4 位成員卡片）
+           ==================================================================== -->
+      <section aria-labelledby="heading-team">
         <div class="section-header">
-          <h2 id="heading-team" class="section-title">演出與創作團隊</h2>
-          <span class="section-line" aria-hidden="true"></span>
+          <h2 class="section-title" id="heading-team">演出與創作團隊</h2>
+          <span class="section-en">Artists &amp; Team</span>
         </div>
 
         <div class="team-list">
-          <!-- 成員 1：蕭永陞 -->
+          <!-- 成員 1：蕭永陞（圖片檔名：Hsiao-YuChungChen-08-cl.jpg） -->
           <article class="member-card">
             <div class="member-head">
-              <div class="avatar-wrap">
+              <div class="avatar-ring">
                 <div class="avatar-inner">
-                  <span class="avatar-initial" aria-hidden="true">蕭</span>
                   <img
                     src="Hsiao-YuChungChen-08-cl.jpg"
                     alt="蕭永陞"
-                    class="avatar-img avatar-img--hsiao"
-                    loading="lazy"
-                    decoding="async"
-                    onerror="this.classList.add('is-hidden')"
+                    class="avatar-img avatar-focus-hsiao"
+                    onerror="this.parentElement.classList.add('is-fallback')"
                   />
+                  <span class="avatar-fallback" aria-hidden="true">蕭</span>
                 </div>
               </div>
-              <div class="member-info">
-                <h3 class="member-name">蕭永陞 <span class="member-name-en">Hsiao Yung-Shen</span></h3>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <h3 class="member-name">蕭永陞</h3>
+                  <span class="member-name-en">Hsiao Yung-Shen</span>
+                </div>
                 <p class="member-role">作曲／電聲與空間聲場設計</p>
               </div>
             </div>
@@ -1000,92 +1181,90 @@
               <li>英國布里斯托大學 音樂作曲哲學博士（PhD）</li>
               <li>國立屏東大學音樂系 助理教授</li>
             </ul>
-            <div class="member-bio">
-              <p>
-                蕭永陞的音樂作品包括音樂會器樂、電聲音樂與影像音樂，橫跨多元類型與東西方素材運用，聲響的詩意與融匯始終為其創作的核心要素。作品曾在英國、美國、義大利與台灣主要城市的音樂節與電子音樂中心獲選與演出。
-              </p>
-              <details class="bio-more">
-                <summary class="bio-more-toggle">
-                  <span class="bio-more-caret" aria-hidden="true">▸</span>
-                  <span class="bio-more-label">展開完整經歷</span>
-                </summary>
-                <div class="bio-more-body">
-                  <p>
-                    近年與 Ensemble Variances（法國）、Quartuor Bozzini（加拿大）、National Taiwan Symphony Orchestra、Nana Formosa Percussion Duo 等合作。2025 年受琵琶雅集委託為台北市立國樂團（TCO）傳統藝術季創作多聲道即時電聲作品；2023 年作品獲選於曲盟台灣（ACL）50 週年紀念樂展暨 NTSO 霧峰音樂節演出；2017 年作品獲選代表中華民國台灣於義大利參加聯合國教科文組織第 64 屆國際作曲家廣播會議（64th International Rostrum of Composer）。
-                  </p>
-                  <p>
-                    2010 年以第一名成績獲教育部數位影音創作領域公費留學獎；2007–2008 年以訪問研究員身份前往美國史丹佛大學電子聲學研究中心（CCRMA）師從 Ge Wang 與 Chris Chafe。2017 年 VR 電影《哈瑪星列車》獲日本熱海國際映畫祭 FUJI Best VR Film 獎項。目前任教於屏東大學音樂系，建構音樂數位創製中心（NPTU Music Studio）與數位音創跨藝學程（CDMTA），2023 年榮獲屏東大學教學績優教師。
-                  </p>
-                </div>
-              </details>
-            </div>
+            <p class="member-bio">
+              蕭永陞的音樂作品包括音樂會器樂、電聲音樂與影像音樂，橫跨多元類型與東西方素材運用，聲響的詩意與融匯始終為其創作的核心要素。作品曾在英國、美國、義大利與台灣主要城市的音樂節與電子音樂中心獲選與演出。
+            </p>
+            <details class="bio-more">
+              <summary class="bio-more-trigger">
+                <span class="bio-more-caret" aria-hidden="true">▸</span>
+                <span class="bio-more-label">展開完整經歷</span>
+              </summary>
+              <div class="bio-more-body">
+                <p>
+                  近年與 Ensemble Variances（法國）、Quartuor Bozzini（加拿大）、National Taiwan Symphony Orchestra、Nana Formosa Percussion Duo 等合作。2025 年受琵琶雅集委託為台北市立國樂團（TCO）傳統藝術季創作多聲道即時電聲作品；2023 年作品獲選於曲盟台灣（ACL）50 週年紀念樂展暨 NTSO 霧峰音樂節演出；2017 年作品獲選代表中華民國台灣於義大利參加聯合國教科文組織第 64 屆國際作曲家廣播會議（64th International Rostrum of Composer）。
+                </p>
+                <p>
+                  2010 年以第一名成績獲教育部數位影音創作領域公費留學獎；2007–2008 年以訪問研究員身份前往美國史丹佛大學電子聲學研究中心（CCRMA）師從 Ge Wang 與 Chris Chafe。2017 年 VR 電影《哈瑪星列車》獲日本熱海國際映畫祭 FUJI Best VR Film 獎項。目前任教於屏東大學音樂系，建構音樂數位創製中心（NPTU Music Studio）與數位音創跨藝學程（CDMTA），2023 年榮獲屏東大學教學績優教師。
+                </p>
+              </div>
+            </details>
           </article>
 
-          <!-- 成員 2：黃立騰 -->
+          <!-- 成員 2：黃立騰（圖片檔名：立騰照片.jpg） -->
           <article class="member-card">
             <div class="member-head">
-              <div class="avatar-wrap">
+              <div class="avatar-ring">
                 <div class="avatar-inner">
-                  <span class="avatar-initial" aria-hidden="true">黃</span>
                   <img
                     src="立騰照片.jpg"
                     alt="黃立騰"
-                    class="avatar-img avatar-img--huang"
-                    loading="lazy"
-                    decoding="async"
-                    onerror="this.classList.add('is-hidden')"
+                    class="avatar-img avatar-focus-huang"
+                    onerror="this.parentElement.classList.add('is-fallback')"
                   />
+                  <span class="avatar-fallback" aria-hidden="true">黃</span>
                 </div>
               </div>
-              <div class="member-info">
-                <h3 class="member-name">黃立騰 <span class="member-name-en">Huang Li-Teng</span></h3>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <h3 class="member-name">黃立騰</h3>
+                  <span class="member-name-en">Huang Li-Teng</span>
+                </div>
                 <p class="member-role">琵琶</p>
               </div>
             </div>
             <ul class="member-creds">
               <li>平湖派第十代弟子・琵琶大家王範地關門弟子</li>
               <li>臺灣大學音樂學研究所博士候選人</li>
-              <li>琵琶雅集 PIPA-ensemble 團員 / 音樂製作人</li>
+              <li>琵琶雅集 PIPA-ensemble 團員／音樂製作人</li>
             </ul>
-            <div class="member-bio">
-              <p>
-                黃立騰為臺灣當代活躍的琵琶演奏者之一，兼具深厚的傳統根基與當代視野，身兼演奏者、教育工作者、研究者與製作人的多重身份。先後師事鍾佩玲與賴秀綢，畢業於臺灣藝術大學中國音樂學系碩士班；在學期間多次向劉德海、孫樹林、吳蠻、楊靖等名家請益。
-              </p>
-              <details class="bio-more">
-                <summary class="bio-more-toggle">
-                  <span class="bio-more-caret" aria-hidden="true">▸</span>
-                  <span class="bio-more-label">展開完整經歷</span>
-                </summary>
-                <div class="bio-more-body">
-                  <p>
-                    2013 年拜入已故琵琶大家王範地門下成為關門弟子；2025 年正式繼承楊少彞一脈，成為平湖琵琶第十代弟子。2017 至 2021 年專職任教於浙江音樂學院附屬音樂學校，是臺灣第一位以國樂演奏專業進入大陸音樂學院體系任教者。
-                  </p>
-                  <p>
-                    曾受邀於紐約卡內基音樂廳、維也納金色大廳、東京澀谷音樂廳、國家表藝中心各場館演出，並與臺北市立國樂團、朱宗慶打擊樂團等合作。多年來委約及首演逾百首新作品，於傳統與創新間開創當代琵琶的全新光譜。
-                  </p>
-                </div>
-              </details>
-            </div>
+            <p class="member-bio">
+              黃立騰為臺灣當代活躍的琵琶演奏者之一，兼具深厚的傳統根基與當代視野，身兼演奏者、教育工作者、研究者與製作人的多重身份。先後師事鍾佩玲與賴秀綢，畢業於臺灣藝術大學中國音樂學系碩士班；在學期間多次向劉德海、孫樹林、吳蠻、楊靖等名家請益。
+            </p>
+            <details class="bio-more">
+              <summary class="bio-more-trigger">
+                <span class="bio-more-caret" aria-hidden="true">▸</span>
+                <span class="bio-more-label">展開完整經歷</span>
+              </summary>
+              <div class="bio-more-body">
+                <p>
+                  2013 年拜入已故琵琶大家王範地門下成為關門弟子；2025 年正式繼承楊少彞一脈，成為平湖琵琶第十代弟子。2017 至 2021 年專職任教於浙江音樂學院附屬音樂學校，是臺灣第一位以國樂演奏專業進入大陸音樂學院體系任教者。
+                </p>
+                <p>
+                  曾受邀於紐約卡內基音樂廳、維也納金色大廳、東京澀谷音樂廳、國家表藝中心各場館演出，並與臺北市立國樂團、朱宗慶打擊樂團等合作。多年來委約及首演逾百首新作品，於傳統與創新間開創當代琵琶的全新光譜。
+                </p>
+              </div>
+            </details>
           </article>
 
-          <!-- 成員 3：吳承儒 -->
+          <!-- 成員 3：吳承儒（圖片檔名：PB1.webp） -->
           <article class="member-card">
             <div class="member-head">
-              <div class="avatar-wrap">
+              <div class="avatar-ring">
                 <div class="avatar-inner">
-                  <span class="avatar-initial" aria-hidden="true">吳</span>
                   <img
                     src="PB1.webp"
                     alt="吳承儒"
-                    class="avatar-img avatar-img--wu"
-                    loading="lazy"
-                    decoding="async"
-                    onerror="this.classList.add('is-hidden')"
+                    class="avatar-img avatar-focus-wu"
+                    onerror="this.parentElement.classList.add('is-fallback')"
                   />
+                  <span class="avatar-fallback" aria-hidden="true">吳</span>
                 </div>
               </div>
-              <div class="member-info">
-                <h3 class="member-name">吳承儒 <span class="member-name-en">Wu Cheng-Ru</span></h3>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <h3 class="member-name">吳承儒</h3>
+                  <span class="member-name-en">Wu Cheng-Ru</span>
+                </div>
                 <p class="member-role">TouchDesigner／視覺設計</p>
               </div>
             </div>
@@ -1093,109 +1272,100 @@
               <li>新媒體藝術家</li>
               <li>國立臺北藝術大學新媒體藝術學系跨域組學士</li>
             </ul>
-            <div class="member-bio">
-              <p>
-                來自臺灣嘉義，新媒體藝術家。創作多為跨領域藝術創作和音像演出，透過聲響實驗、即時影像生成和數位訊號整合為發展方向，創作核心聚焦人文關係，透過數位訊號傳遞中的失真，探討人類相互理解過程中的認知差異。
-              </p>
-              <details class="bio-more">
-                <summary class="bio-more-toggle">
-                  <span class="bio-more-caret" aria-hidden="true">▸</span>
-                  <span class="bio-more-label">展開完整經歷</span>
-                </summary>
-                <div class="bio-more-body">
-                  <p>
-                    曾任 C-LAB 臺灣當代文化實驗場科技媒體實驗平台研發企劃組工程師（2023–2024）。近年演出作品包括：《視感認知 Mind Fluid》（2025）、關渡光藝術節《幻響 Illusonic》（2025）、《認夢 Dream Percept》於 FUTURE VISION LAB DOME（2024）、《忘却回路 Oblivion Circuit》（東京，2024）等。設計作品涵蓋《80 之後》即時 AI 互動（2025）、《Kingdom 數位王國》技術統籌（香港，2025）等。2023 年榮獲新媒系第十屆系展表演組首獎。
-                  </p>
-                </div>
-              </details>
-            </div>
+            <p class="member-bio">
+              來自臺灣嘉義，新媒體藝術家。創作多為跨領域藝術創作和音像演出，透過聲響實驗、即時影像生成和數位訊號整合為發展方向，創作核心聚焦人文關係，透過數位訊號傳遞中的失真，探討人類相互理解過程中的認知差異。
+            </p>
+            <details class="bio-more">
+              <summary class="bio-more-trigger">
+                <span class="bio-more-caret" aria-hidden="true">▸</span>
+                <span class="bio-more-label">展開完整經歷</span>
+              </summary>
+              <div class="bio-more-body">
+                <p>
+                  曾任 C-LAB 臺灣當代文化實驗場科技媒體實驗平台研發企劃組工程師（2023–2024）。近年演出作品包括：《視感認知 Mind Fluid》（2025）、關渡光藝術節《幻響 Illusonic》（2025）、《認夢 Dream Percept》於 FUTURE VISION LAB DOME（2024）、《忘却回路 Oblivion Circuit》（東京，2024）等。設計作品涵蓋《80 之後》即時 AI 互動（2025）、《Kingdom 數位王國》技術統籌（香港，2025）等。2023 年榮獲新媒系第十屆系展表演組首獎。
+                </p>
+              </div>
+            </details>
           </article>
 
-          <!-- 成員 4：謝賢德 -->
+          <!-- 成員 4：謝賢德（【替換圖片】：請將照片命名為 avatar-4.jpg 並置於同資料夾） -->
           <article class="member-card">
             <div class="member-head">
-              <div class="avatar-wrap">
+              <div class="avatar-ring">
                 <div class="avatar-inner">
-                  <span class="avatar-initial" aria-hidden="true">謝</span>
-                  <!-- 【替換圖片】若後續有謝賢德照片，命名為 avatar-4.jpg 放於同層資料夾即可 -->
                   <img
                     src="avatar-4.jpg"
                     alt="謝賢德"
-                    class="avatar-img"
-                    loading="lazy"
-                    decoding="async"
-                    onerror="this.classList.add('is-hidden')"
+                    class="avatar-img avatar-focus-hsieh"
+                    onerror="this.parentElement.classList.add('is-fallback')"
                   />
+                  <span class="avatar-fallback" aria-hidden="true">謝</span>
                 </div>
               </div>
-              <div class="member-info">
-                <h3 class="member-name">謝賢德 <span class="member-name-en">Hsieh Hsien-Te</span></h3>
-                <p class="member-role">聲音技術統籌</p>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <h3 class="member-name">謝賢德</h3>
+                  <span class="member-name-en">Hsieh Hsien-Te</span>
+                </div>
+                <p class="member-role">C-LAB 臺灣聲響實驗室 聲音技術統籌</p>
               </div>
             </div>
-            <ul class="member-creds">
-              <li>C-LAB 臺灣聲響實驗室 聲音技術統籌</li>
-            </ul>
-            <div class="member-bio">
-              <p>
-                任職於 C-LAB 臺灣聲響實驗室聲音技術統籌，專精於多聲道環繞聲響的創作與研究。聲音作品與專業領域橫跨當代音樂、空間電聲音樂創作（Spatial Electroacoustic Music）、劇場及跨媒介科技藝術。擁有國立陽明交通大學電子音樂與科技主修與國立臺北藝術大學管弦與擊樂研究所雙碩士學位。他對聲音與藝術的創新詮釋突破了傳統框架，積極參與跨領域科技藝術創作，並致力於透過創新的聲音實踐，持續拓展沉浸式聲響體驗的可能性。
-              </p>
-            </div>
+            <p class="member-bio">
+              任職於 C-LAB 臺灣聲響實驗室聲音技術統籌，專精於多聲道環繞聲響的創作與研究。聲音作品與專業領域橫跨當代音樂、空間電聲音樂創作（Spatial Electroacoustic Music）、劇場及跨媒介科技藝術。擁有國立陽明交通大學電子音樂與科技主修與國立臺北藝術大學管弦與擊樂研究所雙碩士學位。他對聲音與藝術的創新詮釋突破了傳統框架，積極參與跨領域科技藝術創作，並致力於透過創新的聲音實踐，持續拓展沉浸式聲響體驗的可能性。
+            </p>
           </article>
         </div>
       </section>
 
-      <!-- ======================================================================
+      <!-- ====================================================================
            6. 演後回饋按鈕區
-           ====================================================================== -->
-      <section class="section" aria-labelledby="heading-feedback">
+           ==================================================================== -->
+      <section aria-labelledby="heading-feedback">
         <div class="section-header">
-          <h2 id="heading-feedback" class="section-title">演出回饋</h2>
-          <span class="section-line" aria-hidden="true"></span>
+          <h2 class="section-title" id="heading-feedback">演出回饋</h2>
+          <span class="section-en">Feedback</span>
         </div>
-
-        <div class="feedback-card">
-          <p class="feedback-desc">
-            感謝您今日的參與，歡迎留下您的聆聽感受與想法。
-          </p>
+        <div class="glass-card feedback-card">
+          <p class="feedback-desc">感謝您今日的參與，歡迎留下您的聆聽感受與想法。</p>
           <a
             href="https://forms.gle/yMax2LfZMtsKkcPv7"
             target="_blank"
             rel="noopener noreferrer"
-            class="secondary-cta"
+            class="cta-btn-secondary"
           >
             <span>填寫演後回饋表單</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
-    </div>
+    </main>
 
-    <!-- ========================================================================
+    <!-- ======================================================================
          7. 頁尾製作名單
-         ======================================================================== -->
+         ====================================================================== -->
     <footer class="site-footer">
-      <p class="credits-text">
-        補助單位：文化部<span class="credits-sep">｜</span>執行單位：C-LAB 臺灣聲響實驗室<span class="credits-sep">｜</span>影像製作：牧童製作所
-      </p>
-      <p class="copyright-note">2026 聲徜實驗・指尖時域</p>
+      <div>
+        補助單位：文化部<span class="footer-sep">｜</span>執行單位：C-LAB 臺灣聲響實驗室<span class="footer-sep">｜</span>影像製作：牧童製作所
+      </div>
     </footer>
-  </main>
+  </div>
 
-  <!-- 極簡 JS：僅同步折疊區塊的「展開／收合」狀態文字，零外部依賴，確保百人同時開啟秒載 -->
+  <!-- 極簡 JS：折疊狀態同步與 8 種聲響動能 SVG 雷達圖平滑形變（零外部依賴） -->
   <script>
     (function () {
-      var detailsEl = document.getElementById('tech-architecture');
-      var stateLabel = document.getElementById('tech-state-label');
-      if (detailsEl && stateLabel) {
-        detailsEl.addEventListener('toggle', function () {
-          stateLabel.textContent = detailsEl.open ? '收合' : '展開';
-        });
+      // 1. 折疊區塊「展開／收合」文字同步
+      function bindDetailsLabel(detailsId, labelId) {
+        var detailsEl = document.getElementById(detailsId);
+        var stateLabel = document.getElementById(labelId);
+        if (detailsEl && stateLabel) {
+          detailsEl.addEventListener('toggle', function () {
+            stateLabel.textContent = detailsEl.open ? '收合' : '展開';
+          });
+        }
       }
+
+      bindDetailsLabel('effort-radar-details', 'radar-state-label');
+      bindDetailsLabel('tech-architecture', 'tech-state-label');
 
       var bioDetails = document.querySelectorAll('.bio-more');
       bioDetails.forEach(function (el) {
@@ -1205,6 +1375,117 @@
           label.textContent = el.open ? '收合經歷' : '展開完整經歷';
         });
       });
+
+      // 2. 8 種 Laban Effort 動能參數（取自原版 LMA 雷達：Attack, Directness, Release, Weight，0~100）
+      var EFFORTS = {
+        Float: { values: [15, 15, 85, 15], color: '#3b82f6', fill: 'rgba(59, 130, 246, 0.28)', bg: 'rgba(59, 130, 246, 0.14)' },
+        Glide: { values: [20, 80, 80, 20], color: '#06b6d4', fill: 'rgba(6, 182, 212, 0.28)',  bg: 'rgba(6, 182, 212, 0.14)' },
+        Dab:   { values: [85, 85, 15, 15], color: '#8b5cf6', fill: 'rgba(139, 92, 246, 0.28)', bg: 'rgba(139, 92, 246, 0.14)' },
+        Flick: { values: [90, 10, 20, 10], color: '#10b981', fill: 'rgba(16, 185, 129, 0.28)', bg: 'rgba(16, 185, 129, 0.14)' },
+        Press: { values: [20, 85, 80, 95], color: '#eab308', fill: 'rgba(234, 179, 8, 0.24)',  bg: 'rgba(234, 179, 8, 0.14)' },
+        Wring: { values: [30, 15, 85, 95], color: '#f43f5e', fill: 'rgba(244, 63, 94, 0.28)',  bg: 'rgba(244, 63, 94, 0.14)' },
+        Punch: { values: [90, 90, 10, 90], color: '#f97316', fill: 'rgba(249, 115, 22, 0.28)', bg: 'rgba(249, 115, 22, 0.14)' },
+        Slash: { values: [90, 20, 20, 90], color: '#ef4444', fill: 'rgba(239, 68, 68, 0.28)',  bg: 'rgba(239, 68, 68, 0.14)' }
+      };
+
+      var cx = 180;
+      var cy = 135;
+      var radius = 82;
+      var shapeEl = document.getElementById('radar-shape');
+      var dotEls = [
+        document.getElementById('radar-dot-0'),
+        document.getElementById('radar-dot-1'),
+        document.getElementById('radar-dot-2'),
+        document.getElementById('radar-dot-3')
+      ];
+      var effortBtns = document.querySelectorAll('.effort-btn');
+
+      if (!shapeEl || dotEls.some(function (d) { return !d; }) || !effortBtns.length) return;
+
+      var currentValues = EFFORTS.Float.values.slice();
+      var animFrameId = null;
+
+      // 依四軸數值 (0~100) 計算頂點座標並更新 SVG
+      function renderRadar(vals) {
+        var pts = [
+          [cx, cy - (vals[0] / 100) * radius], // Attack (上)
+          [cx + (vals[1] / 100) * radius, cy], // Directness (右)
+          [cx, cy + (vals[2] / 100) * radius], // Release (下)
+          [cx - (vals[3] / 100) * radius, cy]  // Weight (左)
+        ];
+
+        shapeEl.setAttribute(
+          'points',
+          pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ')
+        );
+
+        for (var i = 0; i < 4; i++) {
+          dotEls[i].setAttribute('cx', pts[i][0].toFixed(1));
+          dotEls[i].setAttribute('cy', pts[i][1].toFixed(1));
+        }
+      }
+
+      // 切換形態時以 easeOutCubic 平滑插值變形
+      function selectEffort(key, immediate) {
+        var target = EFFORTS[key];
+        if (!target) return;
+
+        effortBtns.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-effort') === key;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            btn.style.setProperty('--effort-color', target.color);
+            btn.style.setProperty('--effort-bg', target.bg);
+          }
+        });
+
+        shapeEl.style.stroke = target.color;
+        shapeEl.style.fill = target.fill;
+        dotEls.forEach(function (dot) {
+          dot.style.fill = target.color;
+        });
+
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+
+        if (immediate) {
+          currentValues = target.values.slice();
+          renderRadar(currentValues);
+          return;
+        }
+
+        var startValues = currentValues.slice();
+        var startTime = performance.now();
+        var duration = 420;
+
+        function step(now) {
+          var progress = Math.min((now - startTime) / duration, 1);
+          var ease = 1 - Math.pow(1 - progress, 3);
+          for (var i = 0; i < 4; i++) {
+            currentValues[i] = startValues[i] + (target.values[i] - startValues[i]) * ease;
+          }
+          renderRadar(currentValues);
+          if (progress < 1) {
+            animFrameId = requestAnimationFrame(step);
+          } else {
+            animFrameId = null;
+          }
+        }
+
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      effortBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectEffort(btn.getAttribute('data-effort'), false);
+        });
+      });
+
+      // 初始化預設顯示「漂浮 (Float)」
+      selectEffort('Float', true);
     })();
   </script>
 </body>
